@@ -1,0 +1,81 @@
+{
+    "manifest_version": 3,
+    "name": "SnapOCR - Screenshot & Text Extractor",
+    "version": "1.0.0",
+    "description": "화면 캡처 후 PNG 저장, 클립보드 복사, OCR 텍스트 추출 (한국어/영어 지원)",
+    "icons": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "32": "icons/icon32.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        },
+        "default_title": "SnapOCR"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ],
+            "css": [
+                "content.css"
+            ],
+            "run_at": "document_idle"
+        },
+        {
+            "matches": [
+                "https://www.google.com/",
+                "https://www.google.com/?*",
+                "https://www.google.co.kr/",
+                "https://www.google.co.kr/?*",
+                "https://www.google.com/search*",
+                "https://www.google.co.kr/search*"
+            ],
+            "js": [
+                "google_widget.js"
+            ],
+            "css": [
+                "google_widget.css"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "permissions": [
+        "activeTab",
+        "tabs",
+        "scripting",
+        "storage",
+        "clipboardWrite",
+        "clipboardRead"
+    ],
+    "host_permissions": [
+        "<all_urls>"
+    ],
+    "content_security_policy": {
+        "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src https://tessdata.projectnaptha.com https://cdn.jsdelivr.net;"
+    },
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "libs/*",
+                "icons/*"
+            ],
+            "matches": [
+                "<all_urls>"
+            ]
+        }
+    ]
+}

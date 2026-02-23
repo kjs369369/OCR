@@ -1,0 +1,17 @@
+{
+  "name": "ocr",
+  "version": "1.0.0",
+  "description": "> **Manifest V3** 기반의 크롬 확장프로그램  \r > 화면 캡처 → PNG 저장 / 클립보드 복사 / OCR 텍스트 추출 (한국어 + 영어)",
+  "main": "background.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "jimp": "^1.6.0",
+    "tesseract.js": "^7.0.0"
+  }
+}

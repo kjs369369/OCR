@@ -1,0 +1,152 @@
+/* =============================================
+   SnapOCR - Google Widget CSS v2
+   ============================================= */
+
+#snapocr-gwidget {
+    display: flex;
+    justify-content: center;
+    margin: 18px auto 0;
+    padding: 0 16px;
+    animation: sg-in 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes sg-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#snapocr-gwidget .sg-inner {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1.5px solid rgba(108, 99, 255, 0.22);
+    border-radius: 24px;
+    padding: 6px 10px 6px 8px;
+    box-shadow: 0 2px 16px rgba(108, 99, 255, 0.1), 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* 브랜드 로고 */
+#snapocr-gwidget .sg-brand {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 4px;
+    font-family: 'Google Sans', -apple-system, 'Malgun Gothic', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6C63FF;
+    letter-spacing: -0.2px;
+    user-select: none;
+    white-space: nowrap;
+}
+
+#snapocr-gwidget .sg-brand img {
+    border-radius: 4px;
+    display: block;
+}
+
+/* 구분선 */
+#snapocr-gwidget .sg-sep {
+    width: 1px;
+    height: 20px;
+    background: rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+    margin: 0 2px;
+}
+
+/* 버튼 공통 */
+#snapocr-gwidget .sg-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1.5px solid #e0e0e0;
+    background: #f8f9fa;
+    color: #3c4043;
+    font-family: 'Google Sans', -apple-system, 'Malgun Gothic', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    white-space: nowrap;
+    outline: none;
+    user-select: none;
+}
+
+#snapocr-gwidget .sg-btn:hover {
+    background: #f1f0ff;
+    border-color: rgba(108, 99, 255, 0.5);
+    color: #6C63FF;
+    box-shadow: 0 1px 6px rgba(108, 99, 255, 0.18);
+}
+
+#snapocr-gwidget .sg-btn:active {
+    transform: scale(0.96);
+}
+
+#snapocr-gwidget .sg-btn:disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* 주요 버튼 (캡처) */
+#snapocr-gwidget .sg-primary {
+    background: linear-gradient(135deg, #6C63FF, #9B8BFF);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(108, 99, 255, 0.3);
+}
+
+#snapocr-gwidget .sg-primary:hover {
+    background: linear-gradient(135deg, #5a52e8, #8a7df5);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(108, 99, 255, 0.4);
+}
+
+/* Toast */
+#snapocr-gtoast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(15, 17, 23, 0.93);
+    color: #f1f1f5;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 22px;
+    border-radius: 24px;
+    font-family: 'Google Sans', -apple-system, 'Malgun Gothic', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    z-index: 2147483647;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(10px);
+}
+
+#snapocr-gtoast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+#snapocr-gtoast.success {
+    color: #4ADE80;
+    border-color: rgba(74, 222, 128, 0.3);
+}
+
+#snapocr-gtoast.error {
+    color: #F87171;
+    border-color: rgba(248, 113, 113, 0.3);
+}

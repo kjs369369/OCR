@@ -1,0 +1,9 @@
+node_modules/
+package-lock.json
+*.svg
+로고 프로필.png
+
+# Tesseract WASM 대용량 바이너리 (GitHub 100MB 제한 초과)
+libs/*.wasm
+libs/*.wasm.js
+

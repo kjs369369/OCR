@@ -1,0 +1,95 @@
+/* =============================================
+   SnapOCR - Content Script Styles
+   영역 선택 드래그 오버레이
+   ============================================= */
+
+#snapocr-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+    cursor: crosshair;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(1px);
+    user-select: none;
+}
+
+#snapocr-selection {
+    position: fixed;
+    border: 2px solid #6C63FF;
+    background: rgba(108, 99, 255, 0.08);
+    box-shadow:
+        0 0 0 1px rgba(108, 99, 255, 0.4),
+        inset 0 0 0 1px rgba(108, 99, 255, 0.15);
+    z-index: 2147483647;
+    pointer-events: none;
+    border-radius: 2px;
+}
+
+#snapocr-hint {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(10, 12, 20, 0.92);
+    border: 1px solid rgba(108, 99, 255, 0.35);
+    backdrop-filter: blur(12px);
+    color: #F1F1F5;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 1.6;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    z-index: 2147483647;
+    pointer-events: none;
+    transition: opacity 0.2s;
+}
+
+#snapocr-hint small {
+    display: block;
+    font-size: 11px;
+    color: #9094A8;
+    margin-top: 4px;
+}
+
+#snapocr-dimensions {
+    position: fixed;
+    background: rgba(108, 99, 255, 0.9);
+    color: #fff;
+    font-family: 'Inter', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 6px;
+    z-index: 2147483647;
+    pointer-events: none;
+    letter-spacing: 0.3px;
+}
+
+#snapocr-cancel-btn {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 2147483647;
+    background: rgba(248, 113, 113, 0.15);
+    border: 1px solid rgba(248, 113, 113, 0.4);
+    color: #F87171;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+#snapocr-cancel-btn:hover {
+    background: rgba(248, 113, 113, 0.25);
+    border-color: rgba(248, 113, 113, 0.7);
+}
